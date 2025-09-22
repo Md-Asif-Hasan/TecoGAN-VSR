@@ -1,0 +1,9 @@
+data/
+pretrained_models/
+results/
+*.pth
+*.pt
+*.ckpt
+*.log
+__pycache__/
+*.ipynb_checkpoints

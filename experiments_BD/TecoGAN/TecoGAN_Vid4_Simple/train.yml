@@ -1,0 +1,107 @@
+dataset:
+  degradation:
+    sigma: 1.5
+    type: BD
+  test:
+    gt_seq_dir: data/Vid4/GT
+    lr_seq_dir: data/Vid4/Gaussian4xLR
+    name: Vid4
+    num_worker_per_gpu: 1
+    pin_memory: true
+  train:
+    batch_size_per_gpu: 1
+    crop_size: 64
+    data_type: rgb
+    gt_seq_dir: data/Vid4/GT
+    lr_seq_dir: data/Vid4/Gaussian4xLR
+    name: Vid4
+    num_worker_per_gpu: 1
+    pin_memory: true
+logger:
+  ckpt_freq: 2000
+  decay: 0.99
+  log_freq: 50
+manual_seed: 0
+metric:
+  LPIPS:
+    colorspace: rgb
+    model: net-lin
+    net: alex
+    spatial: false
+    version: '0.1'
+  PSNR:
+    colorspace: y
+  tOF:
+    colorspace: y
+model:
+  discriminator:
+    in_nc: 3
+    load_path: null
+    name: STNet
+    tempo_range: 3
+  generator:
+    in_nc: 3
+    load_path: null
+    name: FRNet
+    nb: 5
+    nf: 32
+    out_nc: 3
+  name: TecoGAN
+scale: 4
+test:
+  json_dir: null
+  num_pad_front: 5
+  padding_mode: reflect
+  res_dir: results
+  save_json: true
+  save_res: true
+  test_freq: 1000
+train:
+  discriminator:
+    betas:
+    - 0.9
+    - 0.999
+    crop_border_ratio: 0.75
+    lr: 0.0001
+    lr_schedule:
+      type: FixedLR
+    update_policy: adaptive
+    update_threshold: 0.4
+  feature_crit:
+    feature_layers:
+    - 8
+    - 17
+    - 26
+    - 35
+    reduction: mean
+    type: CosineSimilarity
+    weight: 0.2
+  gan_crit:
+    reduction: mean
+    type: GAN
+    weight: 0.01
+  generator:
+    betas:
+    - 0.9
+    - 0.999
+    lr: 0.0001
+    lr_schedule:
+      type: FixedLR
+  moving_factor: 0.7
+  moving_first_frame: true
+  pingpong_crit:
+    reduction: mean
+    type: CB
+    weight: 0.5
+  pixel_crit:
+    reduction: mean
+    type: CB
+    weight: 1
+  start_iter: 0
+  tempo_extent: 5
+  total_iter: 10000
+  warping_crit:
+    reduction: mean
+    type: CB
+    weight: 1
+verbose: true
