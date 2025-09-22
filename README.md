@@ -39,6 +39,34 @@ This is a PyTorch reimplementation of **TecoGAN**: **Te**mporally **Co**herent *
 
 
 
+## Quick Setup
+
+```bash
+# 1) Create and activate Conda env
+conda env create -f environment.yml
+conda activate tecogan-pytorch
+
+# 2) (Optional) Verify GPU
+python - << 'PY'
+import torch
+print('CUDA available:', torch.cuda.is_available())
+print('Device count:', torch.cuda.device_count())
+PY
+
+# 3) Download small sample data and pretrained model (BD 4x)
+bash ./scripts/download/download_datasets.sh BD
+bash ./scripts/download/download_models.sh BD TecoGAN
+
+# 4) Run a quick test (BD, 4x SR)
+bash ./test.sh BD TecoGAN/TecoGAN_VimeoTecoGAN_4xSR_2GPU
+
+# Results will be in ./results
+```
+
+If you are on Windows, run the commands inside WSL (Ubuntu) for best compatibility.
+
+
+
 ## Dependencies
 - Ubuntu >= 16.04
 - NVIDIA GPU + CUDA
